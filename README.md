@@ -6,7 +6,7 @@
 
 [![Download Latest Release](https://img.shields.io/badge/Download-v1.0.0%20(Windows)-7c3aed?style=for-the-badge&logo=windows)](https://github.com/BeatFrag/BeatFrag/releases/latest)
 [![YouTube](https://img.shields.io/badge/YouTube-@BeatFrag--app-FF0000?style=for-the-badge&logo=youtube)](https://www.youtube.com/@BeatFrag-app)
-[![TikTok](https://img.shields.io/badge/TikTok-@beatfrag-000000?style=for-the-badge&logo=tiktok)](https://www.tiktok.com/@beatfrag)
+[![TikTok](https://img.shields.io/badge/TikTok-@beatfrag-000000?style=for-the-badge&logo=tiktok)](https://www.tiktok.com/@beatfrag.app)
 
 </div>
 
