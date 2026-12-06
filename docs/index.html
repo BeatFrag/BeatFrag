@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeatFrag — CS2 Fragmovie in 60 Seconds</title>
+  <meta name="description" content="CS2 fragmovie ready in 60 seconds. One click, zero editing. Auto kill detection, beat & DROP sync, and 60 FPS GPU export for TikTok, YouTube Shorts, and 4:3." />
+  <meta name="theme-color" content="#8B5CF6" />
+
+  <!-- OpenGraph / Discord / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BeatFrag" />
+  <meta property="og:title" content="BeatFrag — CS2 Fragmovie in 60 Seconds" />
+  <meta property="og:description" content="One click, zero editing. Turn your Medal.tv & CS2 clips into beat-synced fragmovies in 4:3, 9:16 2K, or 16:9." />
+  <meta property="og:image" content="https://beatfrag.github.io/BeatFrag/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BeatFrag — CS2 Fragmovie in 60 Seconds" />
+  <meta name="twitter:description" content="One click, zero editing. Auto kill detection, beat & DROP sync, and 60 FPS export for Windows 10/11." />
+  <meta name="twitter:image" content="https://beatfrag.github.io/BeatFrag/assets/og-preview.png" />
+
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="icon" type="image/png" href="assets/beatfrag.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', '-apple-system', 'BlinkMacSystemFont', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            frame: '#090B11',
+            canvas: '#0E111A',
+            surface: '#131724',
+            surface2: '#191E2F',
+            surface3: '#22293F',
+            ink: '#F1F5F9',
+            muted: '#9BA3B4',
+            accent: '#8B5CF6',
+            accentHover: '#A78BFA',
+          },
+          borderRadius: {
+            card: '12px',
+            btn: '9px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #090B11;
+      color: #F1F5F9;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-image:
+        radial-gradient(640px 340px at 50% -40px, rgba(139, 92, 246, 0.16), transparent 70%);
+    }
+
+    .bf-card {
+      background: linear-gradient(180deg, rgba(23, 28, 43, 0.78) 0%, #131724 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .bf-cta {
+      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 24px rgba(139, 92, 246, 0.38);
+      transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+    }
+
+    .bf-cta:hover {
+      background: linear-gradient(135deg, #9B72FA, #7C3AED);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 30px rgba(139, 92, 246, 0.54);
+    }
+
+    .bf-cta:active {
+      transform: translateY(1px);
+    }
+
+    .lang-btn {
+      opacity: 0.54;
+      filter: saturate(0.75);
+      border: 1.5px solid transparent;
+      transition: opacity 0.14s, filter 0.14s, transform 0.12s, border-color 0.14s, box-shadow 0.14s, background 0.14s;
+    }
+
+    .lang-btn:hover {
+      opacity: 0.94;
+      filter: saturate(1);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .lang-btn.active {
+      opacity: 1;
+      filter: saturate(1.06);
+      background: rgba(139, 92, 246, 0.18);
+      border-color: #A78BFA;
+      box-shadow: 0 0 8px rgba(139, 92, 246, 0.45);
+    }
+
+    .sound-btn-muted {
+      padding: 0.45rem 0.85rem;
+      background: rgba(9, 11, 17, 0.88);
+      border: 1.5px solid rgba(139, 92, 246, 0.85);
+      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+    }
+
+    .sound-btn-muted:hover {
+      background: rgba(25, 30, 47, 0.95);
+      border-color: #A78BFA;
+      box-shadow: 0 6px 22px rgba(139, 92, 246, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .sound-btn-active {
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      justify-content: center;
+      background: rgba(9, 11, 17, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #CBD5E1;
+    }
+
+    .sound-btn-active:hover {
+      background: rgba(9, 11, 17, 0.88);
+      border-color: rgba(167, 139, 250, 0.5);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-accent/30 selection:text-white overflow-x-hidden">
+
+  <!-- Top Bar (matched to BeatFrag desktop titlebar) -->
+  <header class="sticky top-0 z-40 h-14 bg-frame/90 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-5xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-7 h-7 rounded-[7px] bg-surface2 border border-accent/45 shadow-[0_0_12px_rgba(139,92,246,0.28)] overflow-hidden grid place-items-center shrink-0">
+          <img src="assets/beatfrag.png" alt="BeatFrag Logo" class="w-full h-full object-cover" />
+        </span>
+        <span class="text-[0.98rem] font-extrabold tracking-[-0.02em] leading-none text-ink">
+          Beat<span class="text-accentHover">Frag</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[0.65rem] font-bold tracking-wider uppercase bg-accent/15 text-accentHover border border-accent/25">
+          CS2
+        </span>
+      </a>
+
+      <!-- Language Switcher: EN (default), PL, RU -->
+      <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.035] border border-white/[0.075] shrink-0" role="group" aria-label="Language switcher">
+        <button type="button" data-lang="en" class="lang-btn active inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full text-[0.72rem] font-semibold text-ink cursor-pointer" title="English">
+          <img src="assets/flags/en.png" alt="EN" class="w-4 h-4 rounded-full block pointer-events-none" />
+          <span>EN</span>
+        </button>
+        <button type="button" data-lang="pl" class="lang-btn inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full text-[0.72rem] font-semibold text-ink cursor-pointer" title="Polski">
+          <img src="assets/flags/pl.png" alt="PL" class="w-4 h-4 rounded-full block pointer-events-none" />
+          <span>PL</span>
+        </button>
+        <button type="button" data-lang="ru" class="lang-btn inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full text-[0.72rem] font-semibold text-ink cursor-pointer" title="Русский">
+          <img src="assets/flags/ru.png" alt="RU" class="w-4 h-4 rounded-full block pointer-events-none" />
+          <span>RU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (compact top spacing, fits above the fold even on ~760px laptops) -->
+    <section class="px-4 sm:px-6 pt-4 sm:pt-5 lg:pt-6 pb-8 sm:pb-10">
+      <div class="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-3.5 sm:gap-4">
+
+        <!-- Promise Headline -->
+        <h1 data-i18n="heroHeadline" class="max-w-3xl text-[1.45rem] sm:text-[2.05rem] lg:text-[2.25rem] font-extrabold tracking-[-0.025em] leading-[1.14] text-ink">
+          CS2 fragmovie ready in 60 seconds. One click, zero editing.
+        </h1>
+
+        <!-- Tightly-fitted Video Container (no forced aspect-video, zero pillarboxing) -->
+        <div id="video-shell" class="relative inline-flex w-fit max-w-full mx-auto rounded-card overflow-hidden bg-surface border border-white/[0.12] shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_32px_rgba(139,92,246,0.16)]">
+          <video
+            id="demo-video"
+            class="block w-auto max-w-full h-auto max-h-[45vh] sm:max-h-[46vh] lg:max-h-[410px]"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            poster="assets/demo-poster.jpg"
+          >
+            <source src="assets/demo.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Fallback placeholder if demo.mp4 is missing or fails to load -->
+          <div id="video-fallback" class="hidden w-[min(90vw,560px)] aspect-video flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-b from-surface2 to-frame text-center">
+            <img src="assets/beatfrag.png" alt="BeatFrag" class="w-12 h-12 rounded-xl border border-accent/40 shadow-[0_0_20px_rgba(139,92,246,0.3)]" />
+            <p data-i18n="videoFallbackTitle" class="text-sm sm:text-base font-bold text-ink">
+              15-second demo preview
+            </p>
+            <p data-i18n="videoFallbackSub" class="text-xs text-muted max-w-xs">
+              Place demo.mp4 in docs/assets/demo.mp4 to display the live fragmovie preview.
+            </p>
+          </div>
+
+          <!-- Sound Toggle (prominent pill when muted -> discreet icon when unmuted) -->
+          <button
+            id="btn-mute"
+            type="button"
+            class="sound-btn-muted absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 rounded-full text-xs font-bold backdrop-blur-md transition cursor-pointer"
+            aria-label="Click for sound"
+            title="Click for sound"
+          >
+            <svg id="icon-muted" class="w-3.5 h-3.5 text-accentHover shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="icon-unmuted" class="hidden w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="mute-label" data-i18n="unmuteLabel">Click for sound</span>
+          </button>
+        </div>
+
+        <!-- Primary Download CTA + Trust Bar -->
+        <div class="w-full max-w-xl flex flex-col items-center gap-2.5 pt-0.5">
+          <a
+            id="btn-download"
+            href="https://github.com/BeatFrag/BeatFrag/releases/latest"
+            class="bf-cta w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-btn text-base sm:text-[1.04rem] font-bold text-white tracking-[-0.01em]"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="downloadCta">Download Free</span>
+            <span id="download-size" class="hidden px-2 py-0.5 rounded-md bg-black/25 text-xs font-semibold tabular-nums text-violet-100"></span>
+          </a>
+
+          <!-- Trust Bar -->
+          <div class="w-full flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xs text-muted px-1">
+            <span id="release-version" class="inline-flex items-center gap-1.5 font-semibold text-ink/90 tabular-nums whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.7)]"></span>
+              <span id="release-version-text">v1.0.0</span>
+            </span>
+            <span class="text-white/20" aria-hidden="true">·</span>
+            <span id="release-platform" class="whitespace-nowrap">Windows 10/11 (.exe / .zip)</span>
+            <span class="text-white/20" aria-hidden="true">·</span>
+            <a
+              id="link-virustotal"
+              href="https://www.virustotal.com/gui/file/92a865c0e809235a41bcf51865af26551a87747dbc97abb80403e6ea0a5f610e?nocache=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="whitespace-nowrap hover:text-accentHover transition underline underline-offset-2 decoration-white/20 hover:decoration-accentHover"
+            >
+              <span data-i18n="trustVirusTotal">VirusTotal</span>
+            </a>
+            <span class="text-white/20" aria-hidden="true">·</span>
+            <a
+              id="link-github"
+              href="https://github.com/BeatFrag/BeatFrag"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="whitespace-nowrap hover:text-accentHover transition underline underline-offset-2 decoration-white/20 hover:decoration-accentHover"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- How It Works (Compact 3-step flow matching actual BeatFrag pipeline) -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-9 sm:py-12 border-t border-white/[0.06]">
+      <div class="text-center mb-6 sm:mb-7">
+        <p data-i18n="howEyebrow" class="text-[0.7rem] font-bold uppercase tracking-[0.1em] text-accentHover mb-1.5">
+          How it works
+        </p>
+        <h2 data-i18n="howTitle" class="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-ink">
+          From raw clips to synced edit in 3 steps
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+        <!-- Step 1 -->
+        <article class="bf-card rounded-card p-4 sm:p-5 flex flex-col gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-[6px] bg-gradient-to-b from-accent/30 to-accent/10 border border-accent/35 text-accentHover text-xs font-bold grid place-items-center shrink-0">
+              1
+            </span>
+            <h3 data-i18n="step1Title" class="text-sm font-bold text-ink">
+              Connect your CS2 clips
+            </h3>
+          </div>
+          <p data-i18n="step1Desc" class="text-[0.83rem] leading-relaxed text-muted">
+            Point to your Medal.tv or local clips folder (or live CS2 GSI). BeatFrag auto-scans every kill, headshot, and 1-tap with exact shot timing.
+          </p>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="bf-card rounded-card p-4 sm:p-5 flex flex-col gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-[6px] bg-gradient-to-b from-accent/30 to-accent/10 border border-accent/35 text-accentHover text-xs font-bold grid place-items-center shrink-0">
+              2
+            </span>
+            <h3 data-i18n="step2Title" class="text-sm font-bold text-ink">
+              Pick music &amp; set DROP
+            </h3>
+          </div>
+          <p data-i18n="step2Desc" class="text-[0.83rem] leading-relaxed text-muted">
+            Drop your own track or pick from 7 built-in copyright-free songs. Beats and bass peaks lock in automatically — just slide the DROP marker.
+          </p>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="bf-card rounded-card p-4 sm:p-5 flex flex-col gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-[6px] bg-gradient-to-b from-accent/30 to-accent/10 border border-accent/35 text-accentHover text-xs font-bold grid place-items-center shrink-0">
+              3
+            </span>
+            <h3 data-i18n="step3Title" class="text-sm font-bold text-ink">
+              1-click preset &amp; export
+            </h3>
+          </div>
+          <p data-i18n="step3Desc" class="text-[0.83rem] leading-relaxed text-muted">
+            Choose a style preset and render in 4:3, 9:16 2K (TikTok / Shorts), or 16:9 at crisp 60 FPS with GPU acceleration and Pro Render quality.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-white/[0.06] py-6 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+        <img src="assets/beatfrag.png" alt="BeatFrag" class="w-4 h-4 rounded-[4px]" />
+        <span>© 2026 BeatFrag</span>
+        <span class="text-white/20">·</span>
+        <span data-i18n="footerDisclaimer">Not affiliated with Valve or CS2</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+        <a id="footer-tiktok" href="https://www.tiktok.com/@beatfrag.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-ink transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span>TikTok</span>
+        </a>
+        <a id="footer-youtube" href="https://www.youtube.com/@BeatFrag-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-ink transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.52V8.48L15.82 12l-6.07 3.52z"/>
+          </svg>
+          <span>YouTube</span>
+        </a>
+        <a id="footer-github" href="https://github.com/BeatFrag/BeatFrag" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">GitHub</a>
+        <a id="footer-virustotal" href="https://www.virustotal.com/gui/file/92a865c0e809235a41bcf51865af26551a87747dbc97abb80403e6ea0a5f610e?nocache=1" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition" data-i18n="trustVirusTotal">VirusTotal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      GITHUB_OWNER: "BeatFrag",
+      GITHUB_REPO: "BeatFrag",
+      FALLBACK_VERSION: "v1.0.0",
+      VIRUSTOTAL_URL: "https://www.virustotal.com/gui/file/92a865c0e809235a41bcf51865af26551a87747dbc97abb80403e6ea0a5f610e?nocache=1",
+      TIKTOK_URL: "https://www.tiktok.com/@beatfrag.app",
+      YOUTUBE_URL: "https://www.youtube.com/@BeatFrag-app",
+    };
+
+    const I18N = {
+      en: {
+        title: "BeatFrag — CS2 Fragmovie in 60 Seconds",
+        heroHeadline: "CS2 fragmovie ready in 60 seconds. One click, zero editing.",
+        downloadCta: "Download Free",
+        unmuteLabel: "Click for sound",
+        muteLabel: "Mute",
+        videoFallbackTitle: "15-second demo preview",
+        videoFallbackSub: "Place demo.mp4 in docs/assets/demo.mp4 to display the live fragmovie preview.",
+        trustVirusTotal: "VirusTotal",
+        howEyebrow: "How it works",
+        howTitle: "From raw clips to synced edit in 3 steps",
+        step1Title: "Connect your CS2 clips",
+        step1Desc: "Point to your Medal.tv or local clips folder (or live CS2 GSI). BeatFrag auto-scans every kill, headshot, and 1-tap with exact shot timing.",
+        step2Title: "Pick music & set DROP",
+        step2Desc: "Drop your own track or pick from 7 built-in copyright-free songs. Beats and bass peaks lock in automatically — just slide the DROP marker.",
+        step3Title: "1-click preset & export",
+        step3Desc: "Choose a style preset and render in 4:3, 9:16 2K (TikTok / Shorts), or 16:9 at crisp 60 FPS with GPU acceleration and Pro Render quality.",
+        footerDisclaimer: "Not affiliated with Valve or CS2",
+      },
+      pl: {
+        title: "BeatFrag — Gotowe fragmovie z CS2 w 60 sekund",
+        heroHeadline: "Gotowe fragmovie z CS2 w 60 sekund. Jedno kliknięcie, bez montażu.",
+        downloadCta: "Pobierz za darmo",
+        unmuteLabel: "Włącz dźwięk",
+        muteLabel: "Wycisz",
+        videoFallbackTitle: "15-sekundowy podgląd montażu",
+        videoFallbackSub: "Wrzuć plik demo.mp4 do docs/assets/demo.mp4, aby wyświetlić podgląd wideo.",
+        trustVirusTotal: "VirusTotal",
+        howEyebrow: "Jak to działa",
+        howTitle: "Od surowych klipów do gotowego editu w 3 krokach",
+        step1Title: "Wskaż folder z klipami",
+        step1Desc: "Podłącz Medal.tv lub lokalny folder z klipami CS2 (albo CS2 GSI). BeatFrag sam wykryje każdy kill, headshot i 1-tap z dokładnym momentem strzału.",
+        step2Title: "Wybierz muzykę i DROP",
+        step2Desc: "Wrzuć własny utwór lub użyj jednego z 7 wbudowanych kawałków bez praw autorskich. Bity i bas zsynchronizują się same — ustaw tylko DROP.",
+        step3Title: "Preset 1-klik i gotowe MP4",
+        step3Desc: "Wybierz gotowy styl i wyrenderuj film w 4:3, 9:16 2K (TikTok / Shorts) lub 16:9 w ostrym 60 FPS z akceleracją GPU i trybem Pro Render.",
+        footerDisclaimer: "Projekt niezależny od Valve i CS2",
+      },
+      ru: {
+        title: "BeatFrag — Готовый фрагмуви по CS2 за 60 секунд",
+        heroHeadline: "Готовый фрагмуви по CS2 за 60 секунд. Один клик, без монтажа.",
+        downloadCta: "Скачать бесплатно",
+        unmuteLabel: "Включить звук",
+        muteLabel: "Выключить звук",
+        videoFallbackTitle: "15-секундное превью монтажа",
+        videoFallbackSub: "Поместите demo.mp4 в docs/assets/demo.mp4, чтобы показать видео-превью.",
+        trustVirusTotal: "VirusTotal",
+        howEyebrow: "Как это работает",
+        howTitle: "От сырых клипов к готовому эдиту за 3 шага",
+        step1Title: "Укажи папку с клипами",
+        step1Desc: "Подключи Medal.tv или локальную папку с клипами CS2 (или CS2 GSI). BeatFrag сам найдёт каждый килл, хедшот и 1-тап с точным таймингом выстрела.",
+        step2Title: "Выбери трек и DROP",
+        step2Desc: "Загрузи свой трек или выбери один из 7 встроенных треков без АП. Биты и бас синхронизируются автоматически — просто поставь маркер DROP.",
+        step3Title: "Пресет в 1 клик и экспорт",
+        step3Desc: "Выбери готовый стиль и отрендери видео в 4:3, 9:16 2K (TikTok / Shorts) или 16:9 в чётких 60 FPS с ускорением GPU и Pro Render.",
+        footerDisclaimer: "Не связан с Valve или CS2",
+      },
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      updateMuteUI();
+      try {
+        localStorage.setItem("beatfrag_lp_lang", lang);
+      } catch (_) {}
+    }
+
+    // Video player & mute toggle + fallback handling
+    const videoEl = document.getElementById("demo-video");
+    const fallbackEl = document.getElementById("video-fallback");
+    const muteBtn = document.getElementById("btn-mute");
+    const iconMuted = document.getElementById("icon-muted");
+    const iconUnmuted = document.getElementById("icon-unmuted");
+    const muteLabel = document.getElementById("mute-label");
+
+    function updateMuteUI() {
+      const isMuted = videoEl.muted;
+      const dict = I18N[currentLang] || I18N.en;
+
+      iconMuted.classList.toggle("hidden", !isMuted);
+      iconUnmuted.classList.toggle("hidden", isMuted);
+      muteLabel.classList.toggle("hidden", !isMuted);
+      muteLabel.textContent = dict.unmuteLabel;
+
+      muteBtn.classList.toggle("sound-btn-muted", isMuted);
+      muteBtn.classList.toggle("sound-btn-active", !isMuted);
+
+      const actionLabel = isMuted ? dict.unmuteLabel : dict.muteLabel;
+      muteBtn.setAttribute("aria-label", actionLabel);
+      muteBtn.setAttribute("title", actionLabel);
+    }
+
+    function showVideoFallback() {
+      videoEl.classList.add("hidden");
+      muteBtn.classList.add("hidden");
+      fallbackEl.classList.remove("hidden");
+    }
+
+    videoEl.addEventListener("error", showVideoFallback);
+    const sourceEl = videoEl.querySelector("source");
+    if (sourceEl) {
+      sourceEl.addEventListener("error", showVideoFallback);
+    }
+
+    muteBtn.addEventListener("click", () => {
+      videoEl.muted = !videoEl.muted;
+      if (!videoEl.muted && videoEl.paused) {
+        videoEl.play().catch(() => {});
+      }
+      updateMuteUI();
+    });
+
+    // GitHub Releases API integration with clean fallback
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "";
+      const mb = bytes / (1024 * 1024);
+      return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+    }
+
+    async function initReleaseLinks() {
+      const { GITHUB_OWNER, GITHUB_REPO, FALLBACK_VERSION, VIRUSTOTAL_URL, TIKTOK_URL, YOUTUBE_URL } = CONFIG;
+      const repoUrl = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
+      const fallbackReleaseUrl = `${repoUrl}/releases/latest`;
+
+      const downloadBtn = document.getElementById("btn-download");
+      const sizeBadge = document.getElementById("download-size");
+      const versionText = document.getElementById("release-version-text");
+
+      downloadBtn.href = fallbackReleaseUrl;
+      versionText.textContent = FALLBACK_VERSION;
+      document.getElementById("link-github").href = repoUrl;
+      document.getElementById("footer-github").href = repoUrl;
+      document.getElementById("link-virustotal").href = VIRUSTOTAL_URL;
+      document.getElementById("footer-virustotal").href = VIRUSTOTAL_URL;
+      document.getElementById("footer-tiktok").href = TIKTOK_URL;
+      document.getElementById("footer-youtube").href = YOUTUBE_URL;
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
+          { headers: { Accept: "application/vnd.github+json" } }
+        );
+        if (!res.ok) return;
+
+        const data = await res.json();
+        if (data.tag_name) {
+          versionText.textContent = data.tag_name;
+        }
+
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const exeAsset = assets.find(
+          (a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe")
+        );
+        const zipAsset = assets.find(
+          (a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".zip")
+        );
+        const releaseAsset = exeAsset || zipAsset;
+
+        if (releaseAsset && releaseAsset.browser_download_url) {
+          downloadBtn.href = releaseAsset.browser_download_url;
+          const ext = releaseAsset.name.toLowerCase().endsWith(".zip") ? ".zip" : ".exe";
+          const platformEl = document.getElementById("release-platform");
+          if (platformEl) {
+            platformEl.textContent = `Windows 10/11 (${ext})`;
+          }
+          const sizeStr = formatBytes(releaseAsset.size);
+          if (sizeStr) {
+            sizeBadge.textContent = sizeStr;
+            sizeBadge.classList.remove("hidden");
+          }
+        }
+      } catch (_) {
+        // Silent fallback to /releases/latest
+      }
+    }
+
+    // Language switcher events
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+    });
+
+    // Init (EN default unless user previously switched)
+    let savedLang = "en";
+    try {
+      const stored = localStorage.getItem("beatfrag_lp_lang");
+      if (stored && I18N[stored]) savedLang = stored;
+    } catch (_) {}
+    applyLanguage(savedLang);
+    initReleaseLinks();
+  </script>
+</body>
+</html>
