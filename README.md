@@ -12,6 +12,18 @@
 
 ---
 
+## 📺 Video Tutorial (EN)
+
+<div align="center">
+  <a href="https://beatfrag.github.io/BeatFrag/#tutorial">
+    <img src="docs/assets/tutorial_en_poster.jpg" alt="BeatFrag Full Video Tutorial (EN)" width="760" />
+  </a>
+  <br />
+  <sub>Click to watch the full 4:43 walkthrough on the <a href="https://beatfrag.github.io/BeatFrag/#tutorial"><strong>BeatFrag Website</strong></a> or <a href="https://github.com/BeatFrag/BeatFrag/raw/main/docs/assets/tutorial_en.mp4"><strong>download the MP4 directly</strong></a>.</sub>
+</div>
+
+---
+
 ## ✨ Features
 
 - **Automatic Kill Detection:** Reads kill timestamps directly from local **Medal** clip metadata or **CS2 Game State Integration (GSI)** — no manual demo scrubbing required.
